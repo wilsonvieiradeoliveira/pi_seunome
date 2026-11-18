@@ -41,9 +41,9 @@ def buscar_produto(id_produto):
     return produto
 
 
-@app.route("/")
-def inicio():
-    return render_template("index.html", name=nome, idade=idade)
+#@app.route("/")
+#def inicio():
+#    return render_template("index.html", name=nome, idade=idade)
 
 
 @app.route("/sobre")
@@ -110,7 +110,7 @@ def dobro(n):
     return render_template("dobro.html", n=n)
 
 
-@app.route("/catalago")
+@app.route("/")
 def catalogo():
     busca = request.args.get("busca", "")
     con = conectar()
