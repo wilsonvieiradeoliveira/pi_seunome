@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block titulo %}Relatório{% endblock %}
+
+{% block conteudo %}
+    <h1>Relatório da loja</h1>
+
+    <div class="row g-3">
+        <div class="col-md-3 card p-3">
+            <p>Produtos</p><h3>{{ r.total }}</h3>
+        </div>
+        <div class="col-md-3 card p-3">
+            <p>Unidades em estoque</p><h3>{{ r.unidades or 0 }}</h3>
+        </div>
+        <div class="col-md-3 card p-3">
+            <p>Preço médio</p><h3>R$ {{ "%.2f"|format(r.media or 0) }}</h3>
+        </div>
+        <div class="col-md-3 card p-3">
+            <p>Maior preço</p><h3>R$ {{ "%.2f"|format(r.maior or 0) }}</h3>
+        </div>
+    </div>
+{% endblock %}

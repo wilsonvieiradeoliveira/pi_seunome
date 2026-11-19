@@ -112,14 +112,37 @@ def dobro(n):
 
 @app.route("/")
 def catalogo():
-    busca = request.args.get("busca", "")
+    ordem = request.args.get("ordem")
+    sql = "SELECT * FROM produtos"
+    if ordem == "menor":
+        sql = sql + " ORDER BY preco ASC"
+    elif ordem == "maior":
+        sql = sql + " ORDER BY preco DESC"
     con = conectar()
-    produtos = con.execute("SELECT * FROM produtos").fetchall()
+    produtos = con.execute(sql).fetchall()
     con.close()
-    lista = produtos
-    if busca:
-        lista = [p for p in produtos if busca.lower() in p["nome"].lower()]
-    return render_template("catalago.html", produtos=lista, busca=busca)
+    return render_template("catalago.html", produtos=produtos)
+
+
+@app.route("/busca")
+def busca():
+    termo = request.args.get("q", "").strip()
+    con = conectar()
+    produtos = con.execute("SELECT * FROM produtos WHERE nome LIKE ?",
+                           ("%" + termo + "%",)).fetchall()
+    con.close()
+    return render_template("catalago.html", produtos=produtos)
+
+
+@app.route("/relatorio")
+def relatorio():
+    con = conectar()
+    r = con.execute("SELECT COUNT(*) AS total, "
+                    "SUM(estoque) AS unidades, "
+                    "AVG(preco) AS media, "
+                    "MAX(preco) AS maior FROM produtos").fetchone()
+    con.close()
+    return render_template("relatorio.html", r=r)
 
 
 @app.route("/cadastro", methods=["GET", "POST"])
